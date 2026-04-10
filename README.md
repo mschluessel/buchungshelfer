@@ -62,7 +62,7 @@ Das Programm läuft in zwei Phasen:
 
 **Phase 1 – Belegnummern vergeben**
 
-Für jede Datei im Monatsordner wird eine Belegnummer (1–999) eingegeben. Das Programm formatiert diese automatisch zu `B-001`, `B-002` usw. und warnt bei Doppelvergaben.
+Für jede Datei im Monatsordner wird eine Belegnummer (1–999) eingegeben. Das Programm formatiert diese automatisch zu `B-001`, `B-002` usw. und warnt bei Doppelvergaben. Eine leere Eingabe (nur Enter) überspringt die aktuelle Datei.
 
 **Phase 2 – Konvertierung**
 

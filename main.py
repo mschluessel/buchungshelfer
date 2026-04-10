@@ -365,13 +365,16 @@ def process_month(month_dir, target_dir):
         output_path = None
 
         while True:  # Äussere Schleife: erlaubt neue Nummer bei Konflikt
+            skip_requested = False
             # Frage nach Belegnummer mit Validierung und Auto-Formatierung
             while True:
-                user_input = input("  Nummer (1-999): ").strip()
+                user_input = input("  Nummer (1-999, Enter=überspringen): ").strip()
 
                 if not user_input:
-                    print("  [!] Bitte eine Nummer eingeben!")
-                    continue
+                    print("  [>] Datei wird übersprungen")
+                    skip_requested = True
+                    output_path = None
+                    break
 
                 # Versuche als Zahl zu parsen und zu formatieren
                 try:
@@ -414,6 +417,9 @@ def process_month(month_dir, target_dir):
                         continue
 
                 # Alles OK
+                break
+
+            if skip_requested:
                 break
 
             # Erstelle neuen Dateinamen
